@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'theme.dart';
+import '../theme.dart';
 import 'home_screen.dart';
-import 'responsive.dart';
+import '../responsive.dart';
 
 class TimelineScreen extends StatelessWidget {
   const TimelineScreen({super.key});
@@ -62,8 +62,8 @@ class TimelineScreen extends StatelessWidget {
         child: mobile
             ? SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minWidth: 520),
+          child: SizedBox(
+            width: 700,
             child: content,
           ),
         )

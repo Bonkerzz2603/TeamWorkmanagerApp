@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'theme.dart';
+import '../theme.dart';
 import 'home_screen.dart';
-import 'responsive.dart';
+import '../responsive.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'theme.dart';
-import 'models.dart';
+import '../theme.dart';
+import '../models.dart';
 import 'home_screen.dart';
-import 'responsive.dart';
+import '../responsive.dart';
 
 class TasksScreen extends StatefulWidget {
   const TasksScreen({super.key});

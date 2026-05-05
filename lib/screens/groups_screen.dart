@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'theme.dart';
-import 'models.dart';
+import '../theme.dart';
+import '../models.dart';
 import 'home_screen.dart';
-import 'responsive.dart';
+import '../responsive.dart';
 
 class GroupsScreen extends StatelessWidget {
   const GroupsScreen({super.key});
@@ -17,51 +17,47 @@ class GroupsScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: mobile
-            ? Column(children: [
-          Expanded(
-            child: AppCard(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [
-                  const Expanded(
-                    child: Text('Team Flutter Dev',
-                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: kTextMain)),
+            ? ListView(children: [
+          AppCard(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                const Expanded(
+                  child: Text('Team Flutter Dev',
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: kTextMain)),
+                ),
+                AppBadge(label: 'Hoạt động', bg: kTealLight, fg: kTeal),
+              ]),
+              const SizedBox(height: 6),
+              const Text('Nhóm phát triển app quản lý công việc · 3 thành viên',
+                  style: TextStyle(fontSize: 12, color: kTextMuted)),
+              const SizedBox(height: 16),
+              ...mockMembers.map((m) => _MemberRow(member: m)),
+              const SizedBox(height: 8),
+              GestureDetector(
+                onTap: () {},
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: kBorder, width: 0.5),
                   ),
-                  AppBadge(label: 'Hoạt động', bg: kTealLight, fg: kTeal),
-                ]),
-                const SizedBox(height: 6),
-                const Text('Nhóm phát triển app quản lý công việc · 3 thành viên',
-                    style: TextStyle(fontSize: 12, color: kTextMuted)),
-                const SizedBox(height: 16),
-                ...mockMembers.map((m) => _MemberRow(member: m)),
-                const SizedBox(height: 8),
-                GestureDetector(
-                  onTap: () {},
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: kBorder, width: 0.5),
-                    ),
-                    child: const Center(
-                      child: Text('+ Mời thành viên',
-                          style: TextStyle(fontSize: 13, color: kTextMuted, fontWeight: FontWeight.w500)),
-                    ),
+                  child: const Center(
+                    child: Text('+ Mời thành viên',
+                        style: TextStyle(fontSize: 13, color: kTextMuted, fontWeight: FontWeight.w500)),
                   ),
                 ),
-              ]),
-            ),
+              ),
+            ]),
           ),
           const SizedBox(height: 16),
-          Expanded(
-            child: AppCard(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Hoạt động nhóm',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: kTextMain)),
-                const SizedBox(height: 14),
-                ...mockActivities.map((a) => _ActivityRow(activity: a)),
-              ]),
-            ),
+          AppCard(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('Hoạt động nhóm',
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: kTextMain)),
+              const SizedBox(height: 14),
+              ...mockActivities.map((a) => _ActivityRow(activity: a)),
+            ]),
           ),
         ])
             : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

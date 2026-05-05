@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'theme.dart';
-import 'models.dart';
+import '../theme.dart';
+import '../models.dart';
 import 'home_screen.dart';
-import 'responsive.dart';
+import '../responsive.dart';
 
 class KanbanScreen extends StatefulWidget {
   const KanbanScreen({super.key});
@@ -40,11 +40,11 @@ class _KanbanScreenState extends State<KanbanScreen> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _KanbanColumn(title: 'Chờ làm', status: 'todo', color: kTextMuted, tasks: _col('todo'), onMove: _move),
+            _KanbanColumn(title: 'Chờ làm', status: 'todo', color: kTextMuted, tasks: _col('todo'), onMove: _move, fixedWidth: 320),
             const SizedBox(width: 16),
-            _KanbanColumn(title: 'Đang làm', status: 'doing', color: kAmber, tasks: _col('doing'), onMove: _move),
+            _KanbanColumn(title: 'Đang làm', status: 'doing', color: kAmber, tasks: _col('doing'), onMove: _move, fixedWidth: 320),
             const SizedBox(width: 16),
-            _KanbanColumn(title: 'Hoàn thành', status: 'done', color: kTeal, tasks: _col('done'), onMove: _move),
+            _KanbanColumn(title: 'Hoàn thành', status: 'done', color: kTeal, tasks: _col('done'), onMove: _move, fixedWidth: 320),
           ],
         ),
       ),
@@ -57,9 +57,10 @@ class _KanbanColumn extends StatelessWidget {
   final Color color;
   final List<Task> tasks;
   final void Function(Task, String) onMove;
+  final double? fixedWidth;
   const _KanbanColumn({
     required this.title, required this.status, required this.color,
-    required this.tasks, required this.onMove,
+    required this.tasks, required this.onMove, this.fixedWidth,
   });
 
   @override
@@ -68,7 +69,8 @@ class _KanbanColumn extends StatelessWidget {
       onAcceptWithDetails: (d) => onMove(d.data, status),
       builder: (_, candidates, __) => AnimatedContainer(
         duration: const Duration(milliseconds: 150),
-        width: double.infinity,
+        width: fixedWidth ?? double.infinity,
+        constraints: fixedWidth != null ? BoxConstraints(maxWidth: fixedWidth!) : null,
         decoration: BoxDecoration(
           color: candidates.isNotEmpty ? kAccentLight : kCardBg,
           borderRadius: BorderRadius.circular(12),
@@ -79,8 +81,8 @@ class _KanbanColumn extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: color)),
-            const Spacer(),
+            Flexible(child: Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: color))),
+            const SizedBox(width: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               decoration: BoxDecoration(color: kAppBg, borderRadius: BorderRadius.circular(10)),
@@ -88,7 +90,7 @@ class _KanbanColumn extends StatelessWidget {
             ),
           ]),
           const SizedBox(height: 12),
-          ...tasks.map((t) => _KanbanCard(task: t)),
+          ...tasks.map((t) => _KanbanCard(key: ValueKey(t.id), task: t)),
         ]),
       ),
     );
@@ -97,7 +99,7 @@ class _KanbanColumn extends StatelessWidget {
 
 class _KanbanCard extends StatelessWidget {
   final Task task;
-  const _KanbanCard({required this.task});
+  const _KanbanCard({super.key, required this.task});
 
   @override
   Widget build(BuildContext context) {
@@ -121,32 +123,42 @@ class _KanbanCard extends StatelessWidget {
     };
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: kCardBg,
         borderRadius: BorderRadius.circular(10),
-        border: Border(
-          left: BorderSide(color: borderColor, width: 3),
-          top: const BorderSide(color: kBorder, width: 0.5),
-          right: const BorderSide(color: kBorder, width: 0.5),
-          bottom: const BorderSide(color: kBorder, width: 0.5),
+        border: Border.all(color: kBorder, width: 0.5),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(width: 3, color: borderColor),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                  Text(task.title,
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: kTextMain),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2),
+                  const SizedBox(height: 8),
+                  Row(children: [
+                    if (task.tag.isNotEmpty)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(color: kAccentLight, borderRadius: BorderRadius.circular(4)),
+                        child: Text(task.tag, style: const TextStyle(fontSize: 10, color: kAccent)),
+                      ),
+                    const Spacer(),
+                    AppAvatar(initials: task.assignee, colorIndex: avatarIndex(task.assignee), size: 20),
+                  ]),
+                ]),
+              ),
+            ),
+          ],
         ),
       ),
-      padding: const EdgeInsets.all(12),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(task.title,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: kTextMain)),
-        const SizedBox(height: 8),
-        Row(children: [
-          if (task.tag.isNotEmpty)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              decoration: BoxDecoration(color: kAccentLight, borderRadius: BorderRadius.circular(4)),
-              child: Text(task.tag, style: const TextStyle(fontSize: 10, color: kAccent)),
-            ),
-          const Spacer(),
-          AppAvatar(initials: task.assignee, colorIndex: avatarIndex(task.assignee), size: 20),
-        ]),
-      ]),
     );
   }
 }

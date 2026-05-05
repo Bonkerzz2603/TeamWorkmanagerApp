@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme.dart';
+import '../../theme.dart';
 import 'dashboard_screen.dart';
 import 'tasks_screen.dart';
 import 'kanban_screen.dart';
@@ -7,7 +7,7 @@ import 'groups_screen.dart';
 import 'timeline_screen.dart';
 import 'chat_screen.dart';
 import 'account_screen.dart';
-import 'responsive.dart';
+import '../responsive.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
